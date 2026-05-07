@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Delete Flow</title>
+
+<style>
+
+body{
+margin:0;
+background:#111;
+font-family:Arial;
+color:white;
+overflow:hidden;
+}
+
+.overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.72);
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* POPUPS */
+
+.popup{
+background:#1b1b1b;
+border-radius:14px;
+padding:24px;
+position:relative;
+text-align:center;
+box-shadow:0 0 30px rgba(0,0,0,.5);
+overflow:hidden;
+}
+
+/* DIFFERENT POPUP SIZES */
+
+.p1{width:500px;height:170px;}
+.p2{width:430px;height:170px;}
+.p3{width:620px;height:210px;}
+.p4{width:520px;height:180px;}
+.p5{width:700px;height:230px;}
+.p6{width:760px;height:180px;}
+.p7{width:470px;height:160px;}
+.p8{width:760px;height:200px;}
+.p9{width:560px;height:170px;}
+.p10{width:500px;height:170px;}
+.p11{width:680px;height:180px;}
+.p12{width:460px;height:160px;}
+.p13{width:760px;height:170px;}
+.p14{width:850px;height:230px;}
+.p15{width:650px;height:240px;}
+.p16{width:920px;height:170px;}
+.p17{width:620px;height:180px;}
+.p18{width:760px;height:200px;}
+.p19{width:900px;height:220px;}
+.p20{width:980px;height:240px;}
+
+/* TEXT */
+
+.msg{
+font-size:23px;
+line-height:1.5;
+}
+
+.small{
+font-size:15px;
+}
+
+/* BUTTONS */
+
+button{
+padding:11px 15px;
+border-radius:8px;
+cursor:pointer;
+font-size:15px;
+color:white;
+transition:.14s;
+}
+
+button:hover{
+transform:translateY(-1px);
+}
+
+.b{
+background:#1f6fff;
+border:none;
+}
+
+.r{
+background:#d61f1f;
+border:none;
+}
+
+.t{
+background:transparent;
+border:1px solid white;
+}
+
+/* BUTTON POSITIONS */
+
+.bottomButtons{
+position:absolute;
+bottom:18px;
+left:18px;
+right:18px;
+display:flex;
+justify-content:space-between;
+align-items:end;
+}
+
+.centerButtons{
+margin-top:18px;
+}
+
+/* INPUTS */
+
+input{
+width:85%;
+padding:12px;
+margin-top:16px;
+background:#222;
+border:1px solid #666;
+border-radius:8px;
+color:white;
+font-size:15px;
+}
+
+/* KEYS */
+
+.keys{
+display:flex;
+justify-content:center;
+gap:12px;
+margin-top:25px;
+}
+
+.key{
+width:74px;
+pointer-events:none;
+user-select:none;
+}
+
+/* FINAL DELETE */
+
+.finalDelete{
+cursor:pointer;
+transition:.16s;
+font-weight:bold;
+}
+
+.finalDelete:hover{
+color:white;
+text-shadow:0 0 12px white;
+}
+
+/* DIFFERENT ANIMATIONS */
+
+.fadeScaleOut{
+animation:fadeScaleOut .24s forwards;
+}
+
+.slideLeftOut{
+animation:slideLeftOut .25s forwards;
+}
+
+.slideRightOut{
+animation:slideRightOut .25s forwards;
+}
+
+.dropOut{
+animation:dropOut .28s forwards;
+}
+
+.spinOut{
+animation:spinOut .35s forwards;
+}
+
+.squishOut{
+animation:squishOut .23s forwards;
+}
+
+@keyframes fadeScaleOut{
+to{
+opacity:0;
+transform:scale(.82);
+}
+}
+
+@keyframes slideLeftOut{
+to{
+opacity:0;
+transform:translateX(-90px);
+}
+}
+
+@keyframes slideRightOut{
+to{
+opacity:0;
+transform:translateX(90px);
+}
+}
+
+@keyframes dropOut{
+to{
+opacity:0;
+transform:translateY(120px);
+}
+}
+
+@keyframes spinOut{
+to{
+opacity:0;
+transform:rotate(8deg) scale(.7);
+}
+}
+
+@keyframes squishOut{
+to{
+opacity:0;
+transform:scaleX(1.3) scaleY(.2);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+
+let step = 1;
+
+let code6 =
+Math.floor(100000 + Math.random()*900000);
+
+let code15 =
+String(Math.floor(Math.random()*9)+1);
+
+while(code15.length < 15){
+code15 += Math.floor(Math.random()*10);
+}
+
+/* RANDOM EXIT ANIMATION */
+
+const exits = [
+"fadeScaleOut",
+"slideLeftOut",
+"slideRightOut",
+"dropOut",
+"spinOut",
+"squishOut"
+];
+
+function go(n){
+
+let popup = document.querySelector(".popup");
+
+if(popup){
+
+let randomAnim =
+exits[Math.floor(Math.random()*exits.length)];
+
+popup.classList.add(randomAnim);
+
+setTimeout(()=>{
+step = n;
+render();
+},280);
+
+}else{
+
+step = n;
+render();
+
+}
+
+}
+
+function render(){
+
+const app =
+document.getElementById("app");
+
+/* 1 */
+
+if(step===1){
+
+app.innerHTML = `
+<div class="overlay">
+<div class="popup p1">
+
+<div class="msg">
+Are you sure you would like to delete this?
+</div>
+
+<div class="bottomButtons">
+
+<button class="r" onclick="go(2)">
+Delete
+</button>
+
+<button class="t">
+Nevermind
+</button>
+
+</div>
+
+</div>
+</div>`;
+
+}
+
+/* 2 */
+
+if(step===2){
+
+app.innerHTML = `
+<div class="overlay">
+<div class="popup p2">
+
+<div class="msg">
+Are you actually sure?
+</div>
+
+<div class="bottomButtons">
+
+<button class="b" onclick="go(3)">
+Yes
+</button>
+
+<button class="t">
+No
+</button>
+
+</div>
+
+</div>
+</div>`;
+
+}
+
+/* 3 */
+
+if(step===3){
+
+app.innerHTML = `
+<div class="overlay">
+<div class="popup p3">
+
+<div class="msg">
+Type "Concrete" In the text box below if you are actually sure.
+</div>
+
+<input id="c">
+
+<div class="centerButtons">
+
+<button class="b"
+onclick="
+if(document.getElementById('c').value==='Concrete'){
+go(4)
+}">
+Submit
+</button>
+
+</div>
+
+</div>
+</div>`;
+
+}
+
+/* 4 */
+
+if(step===4){
+
+app.innerHTML = `
+<div class="overlay">
+<div class="popup p4">
+
+<div class="msg">
+Stop lying. Are you actually sure? Like actually sure?
+</div>
+
+<div class="bottomButtons">
+
+<button class="b" onclick="go(5)">
+Yes.
+</button>
+
+<button class="t">
+Actually No
+</button>
+
+</div>
+
+</div>
+</div>`;
+
+}
+
+/* 5 */
+
+if(step===5){
+
+app.innerHTML = `
+<div class="overlay">
+<div class="popup p5">
+
+<div class="msg">
+Solve the equation if you are sure.
+<br><br>
+5 + 5(4x - 2)
+</div>
+
+<input id="math">
+
+<div class="centerButtons">
+
+<button class="b"
+onclick="
+if(document.getElementById('math').value.replace(/\\s/g,'')==='20x-5'){
+go(6)
+}">
+Submit
+</button>
+
+</div>
+
+</div>
+</div>`;
+
+}
+
+/* 6 */
+
+if(step===6){
+
+app.innerHTML = `
+<div class="overlay">
+<div class="popup p6">
+
+<div class="msg small">
+Stop fooling around. Choose "Don't Delete" If you are actually, really sure you would like to delete this
+</div>
+
+<div class="bottomButtons">
+
+<button class="r">
+Delete
+</button>
+
+<button class="t" onclick="go(7)">
+Don't Delete
+</button>
+
+</div>
+
+</div>
+</div>`;
+
+}
+
+/* 7 */
+
+if(step===7){
+
+app.innerHTML = `
+<div class="overlay">
+<div class="popup p7">
+
+<div class="msg">
+ARE YOU ACTUALLY SURE?
+</div>
+
+<div class="bottomButtons">
+
+<button class="b" onclick="go(8)">
+YES
+</button>
+
+<button class="t">
+NO
+</button>
+
+</div>
+
+</div>
+</div>`;
+
+}
+
+/* 8 */
+
+if(step===8){
+
+app.innerHTML = `
+<div class="overlay">
+<div class="popup p8">
+
+<div class="msg">
+Is it peer pressure? Don't get peer pressured into deleting this!
+</div>
+
+<div class="bottomButtons">
+
+<button class="b" onclick="go(9)">
+No
+</button>
+
+<button class="t">
+Yes
+</button>
+
+</div>
+
+</div>
+</div>`;
+
+}
+
+/* 9 */
+
+if(step===9){
+
+app.innerHTML = `
+<div class="overlay">
+<div class="popup p9">
+
+<div class="msg">
+Cmon, you know you don't wanna delete this!
+</div>
+
+<div class="bottomButtons">
+
+<button class="t">
+Yeah, you're right
+</button>
+
+<button class="b" onclick="go(10)">
+No I want to delete this
+</button>
+
+</div>
+
+</div>
+</div>`;
+
+}
+
+/* 10 */
+
+if(step===10){
+
+app.innerHTML = `
+<div class="overlay">
+<div class="popup p10">
+
+<div class="msg">
+Siht eteled ot tnaw uoy od
+</div>
+
+<div class="bottomButtons">
+
+<button class="b" onclick="go(11)">
+Erus
+</button>
+
+<button class="r">
+Epon
+</button>
+
+</div>
+
+</div>
+</div>`;
+
+}
+
+/* 11 */
+
+if(step===11){
+
+app.innerHTML = `
+<div class="overlay">
+<div class="popup p11">
+
+<div class="msg">
+Wow. You seem determined to delete this.
+</div>
+
+<div class="bottomButtons">
+
+<button class="b" onclick="go(12)">
+Yes, I am.
+</button>
+
+<button class="t">
+No, I'll give up now.
+</button>
+
+</div>
+
+</div>
+</div>`;
+
+}
+
+/* 12 */
+
+if(step===12){
+
+app.innerHTML = `
+<div class="overlay">
+<div class="popup p12">
+
+<div class="msg">
+Do you want to delete this?
+</div>
+
+<div class="bottomButtons">
+
+<button class="t" onclick="go(13)">
+Delete.
+</button>
+
+<button class="r">
+Don't
+</button>
+
+</div>
+
+</div>
+</div>`;
+
+}
+
+/* 13 */
+
+if(step===13){
+
+app.innerHTML = `
+<div class="overlay">
+<div class="popup p13">
+
+<div class="msg">
+Later on you might regret it!
+</div>
+
+<div class="bottomButtons">
+
+<button class="b">
+I might...
+</button>
+
+<button class="r" onclick="go(14)">
+I am sure I won't
+</button>
+
+</div>
+
+</div>
+</div>`;
+
+}
+
+/* 14 */
+
+if(step===14){
+
+app.innerHTML = `
+<div class="overlay">
+<div class="popup p14">
+
+<div class="msg">
+Type "Confirm Delete ${code6}" To Delete
+</div>
+
+<input id="code6">
+
+<div class="centerButtons">
+
+<button class="b"
+onclick="
+if(document.getElementById('code6').value==='Confirm Delete '+code6){
+go(15)
+}">
+Submit
+</button>
+
+</div>
+
+</div>
+</div>`;
+
+}
+
+/* 15 */
+
+if(step===15){
+
+app.innerHTML = `
+<div class="overlay">
+<div class="popup p15">
+
+<div class="msg">
+Click on the right key to move on
+</div>
+
+<div class="keys">
+
+<img class="key"
+src="https://cdn.jsdelivr.net/gh/woodle87/keys@main/key.png">
+
+<img class="key"
+src="https://cdn.jsdelivr.net/gh/woodle87/keys@main/key.png">
+
+<img class="key"
+src="https://cdn.jsdelivr.net/gh/woodle87/keys@main/key.png">
+
+</div>
+
+</div>
+</div>`;
+
+}
+
+/* 16 */
+
+if(step===16){
+
+app.innerHTML = `
+<div class="overlay">
+<div class="popup p16">
+
+<div class="msg small">
+4-15 25-15-21 14-15-20 23-1-14-20 20-15 4-5-12-5-20-5 20-8-9-19?
+</div>
+
+<div class="bottomButtons">
+
+<button class="r">
+Yes
+</button>
+
+<button class="t" onclick="go(17)">
+No
+</button>
+
+</div>
+
+</div>
+</div>`;
+
+}
+
+/* 17 */
+
+if(step===17){
+
+app.innerHTML = `
+<div class="overlay">
+<div class="popup p17">
+
+<div class="msg">
+This is the finale. Do you want to delete this?
+</div>
+
+<div class="bottomButtons">
+
+<button class="b" onclick="go(18)">
+Still, Yes
+</button>
+
+<button class="t">
+Fine, No.
+</button>
+
+</div>
+
+</div>
+</div>`;
+
+}
+
+/* 18 */
+
+if(step===18){
+
+app.innerHTML = `
+<div class="overlay">
+<div class="popup p18">
+
+<div class="msg">
+Grand Finale. Would you like to delete this?
+</div>
+
+<div class="bottomButtons">
+
+<button class="t">
+No, Go Back
+</button>
+
+<button class="r" onclick="go(19)">
+Yes, I am still sure
+</button>
+
+</div>
+
+</div>
+</div>`;
+
+}
+
+/* 19 */
+
+if(step===19){
+
+app.innerHTML = `
+<div class="overlay">
+<div class="popup p19">
+
+<div class="msg">
+SUPER GRAND FINALE.
+<br><br>
+
+<span class="finalDelete"
+onclick="go(20)">
+DELETE THIS NOW
+</span>
+
+!!!
+</div>
+
+<div class="bottomButtons">
+
+<button class="t">
+Ok, won't delete it.
+</button>
+
+<button class="t">
+I guess I won't delete this.
+</button>
+
+</div>
+
+</div>
+</div>`;
+
+}
+
+/* 20 */
+
+if(step===20){
+
+app.innerHTML = `
+<div class="overlay">
+<div class="popup p20">
+
+<div class="msg small">
+Type "Super Duper Confirmation of Deletion ${code15}"
+</div>
+
+<input id="finalCode">
+
+<div class="centerButtons">
+
+<button class="b"
+onclick="
+if(
+document.getElementById('finalCode').value
+===
+'Super Duper Confirmation of Deletion '+code15
+){
+alert('DELETE CONFIRMED')
+}
+">
+Submit
+</button>
+
+</div>
+
+</div>
+</div>`;
+
+}
+
+}
+
+/* STEP 15 ANSWER */
+
+document.addEventListener("keydown",(e)=>{
+
+if(step===15 && e.key==="ArrowRight"){
+go(16);
+}
+
+});
+
+render();
+
+</script>
+
+</body>
+</html>
